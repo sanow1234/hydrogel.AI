@@ -1,0 +1,17 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local server logs and personal configuration
+*.log
+.env
+.env.*
+
+# Repeated local training runs and their local selection pointer
+/results/numpy_validation/runs/
+/results/numpy_validation/active_run.json
+/results/numpy_validation/active_run_*.tmp
+/results/streamlit/
+/saved_models/

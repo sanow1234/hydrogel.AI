@@ -1,0 +1,15 @@
+{
+  "method": "NumPy centered minimum-norm least squares; Matplotlib",
+  "numpy_version": "2.5.5",
+  "matplotlib_version": "3.11.2",
+  "input_sha256": "c870b26ae20d21398dc2a667d28933ff9e2fa4dd14e8b1446b501124c0e17380",
+  "random_state": 42,
+  "random_test_size": 0.2,
+  "concentration_train_M": [
+    1,
+    5
+  ],
+  "concentration_test_M": [
+    2
+  ]
+}

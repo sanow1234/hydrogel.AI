@@ -1,0 +1,9 @@
+﻿split_method,model,intercept_S,feature_names,coefficients,rank,feature_count
+random,A,0.006832317576305655,"[""crosslinker_M"", ""frequency_Hz""]","[0.0031000863906748876, 0.0002694116365827557]",2,2
+random,B,0.007592035831745008,"[""crosslinker_M"", ""log10(frequency_Hz)""]","[0.0031212934651021584, 0.0017327351704731725]",2,2
+random,C,0.008172353383157461,"[""crosslinker_M"", ""log10(frequency_Hz)"", ""crosslinker_M * log10(frequency_Hz)""]","[0.002911926842125222, -0.000277670085387905, 0.0007109521258726428]",3,3
+random,D,-0.005457317126297913,"[""crosslinker_M"", ""log10(frequency_Hz)"", ""crosslinker_M^2"", ""crosslinker_M * log10(frequency_Hz)"", ""log10(frequency_Hz)^2""]","[0.014688847892878895, -6.71012405007853e-05, -0.0018630000037359686, 0.0006239528952605971, 0.0010344897195933539]",5,5
+concentration,A,0.003268329487454069,"[""crosslinker_M"", ""frequency_Hz""]","[0.0036586956521739134, 0.0002503840618353486]",2,2
+concentration,B,0.004001399979064697,"[""crosslinker_M"", ""log10(frequency_Hz)""]","[0.0036586956521739134, 0.001826635984973611]",2,2
+concentration,C,0.0044574620194023085,"[""crosslinker_M"", ""log10(frequency_Hz)"", ""crosslinker_M * log10(frequency_Hz)""]","[0.003506674972061376, -0.0001249584402836715, 0.0006505314750857613]",3,3
+concentration,D,0.006819951865384304,"[""crosslinker_M"", ""log10(frequency_Hz)"", ""crosslinker_M^2"", ""crosslinker_M * log10(frequency_Hz)"", ""log10(frequency_Hz)^2""]","[9.477499924490177e-05, -0.0003213456540644675, 0.0005686499954694126, 0.0006505314750857604, 0.0009146065258696992]",4,5

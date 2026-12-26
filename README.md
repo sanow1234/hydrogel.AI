@@ -43,4 +43,3 @@ https://sanow1234.github.io/hydrogel.AI/results/numpy_validation/report.html
 ```
 
 GitHub Pages에 게시되는 정적 보고서에서는 평가 결과와 그래프를 볼 수 있습니다. Python 서버를 사용하는 실시간 모델 예측과 재학습은 로컬 대시보드에서 실행합니다.
-
