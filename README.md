@@ -34,12 +34,14 @@ python -m venv .venv
 
 ## GitHub Pages
 
-저장소의 Settings → Pages에서 공개할 브랜치와 루트(`/`)를 선택하면 정적 평가 보고서를 웹에서 열 수 있습니다.
+저장소의 Settings → Pages에서 `main` 브랜치와 루트(`/`)를 선택하면 공개 대시보드를 열 수 있습니다.
 
-Pages 설정 후 정적 평가 보고서를 다음 주소에서 열 수 있습니다.
+공개 대시보드 주소
 
 ```text
-https://sanow1234.github.io/hydrogel.AI/results/numpy_validation/report.html
+https://sanow1234.github.io/hydrogel.AI/
 ```
 
-GitHub Pages에 게시되는 정적 보고서에서는 평가 결과와 그래프를 볼 수 있습니다. Python 서버를 사용하는 실시간 모델 예측과 재학습은 로컬 대시보드에서 실행합니다.
+GitHub Pages 대시보드는 실제 학습된 회귀계수를 사용하여 브라우저에서 모델별 예측값을 계산하고 그래프를 표시합니다. 학습 데이터와 전체 평가 지표도 확인할 수 있습니다. 새 모델의 학습은 로컬 Python 대시보드에서 실행합니다.
+
+기준 학습 결과를 갱신한 후 `python export_pages.py`를 실행하면 정적 대시보드 파일을 다시 생성할 수 있습니다.

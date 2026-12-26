@@ -171,6 +171,8 @@ window.addEventListener("resize", () => {
 });
 
 const predictionForm = document.getElementById("prediction-form");
+const staticDataElement = document.getElementById("static-model-data");
+const staticModelData = staticDataElement ? JSON.parse(staticDataElement.textContent) : null;
 predictionForm.addEventListener("submit", async event => {
   event.preventDefault();
   const message = document.getElementById("prediction-message");
@@ -186,12 +188,17 @@ predictionForm.addEventListener("submit", async event => {
   message.textContent = "예측값을 계산하고 있습니다.";
   try {
     const values = Object.fromEntries(new FormData(predictionForm));
-    const response = await fetch("/api/predict", {
-      method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({concentration: Number(values.concentration), frequency: Number(values.frequency)}),
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "예측값을 계산할 수 없습니다.");
+    let result;
+    if (staticModelData) {
+      result = globalThis.HydrogelPrediction.predict(staticModelData, Number(values.concentration), Number(values.frequency));
+    } else {
+      const response = await fetch("/api/predict", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({concentration: Number(values.concentration), frequency: Number(values.frequency)}),
+      });
+      result = await response.json();
+      if (!response.ok) throw new Error(result.error || "예측값을 계산할 수 없습니다.");
+    }
     for (const row of rows) {
       for (const [index, method] of ["random", "concentration"].entries()) {
         const item = result.predictions.find(value => value.model === row.cells[0].textContent && value.split_method === method);
@@ -235,7 +242,7 @@ async function checkTraining() {
     trainButton.disabled = false;
   }
 }
-trainButton.addEventListener("click", async () => {
+if (trainButton) trainButton.addEventListener("click", async () => {
   clearTimeout(trainingTimer);
   trainButton.disabled = true;
   trainingMessage.textContent = "학습을 시작하고 있습니다.";
@@ -250,6 +257,6 @@ trainButton.addEventListener("click", async () => {
     trainButton.disabled = false;
   }
 });
-fetch("/api/train/status").then(response => response.ok ? response.json() : null).then(state => {
+if (trainButton) fetch("/api/train/status").then(response => response.ok ? response.json() : null).then(state => {
   if (state?.status === "running") checkTraining();
 }).catch(() => {});
